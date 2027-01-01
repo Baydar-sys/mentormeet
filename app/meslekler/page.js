@@ -61,7 +61,7 @@ function MesleklerIcerik() {
       <div className="flex flex-wrap gap-2 mb-8">
         {sektorler.map((s) => (
           <button key={s} onClick={() => setSecilenSektor(s)}
-            className={'px-3 py-1.5 rounded-lg text-xs border transition-all ' + (secilenSektor === s ? 'bg-black text-white border-black' : 'bg-white text-gray-600 border-gray-200 hover:border-gray-400')}>
+            className={'px-3 py-1.5 rounded-lg text-xs border transition-all ' + (secilenSektor === s ? 'bg-[#1b2845] text-white border-black' : 'bg-white text-gray-600 border-gray-200 hover:border-gray-400')}>
             {s}
           </button>
         ))}
@@ -114,7 +114,7 @@ function MesleklerIcerik() {
 
 export default function Meslekler() {
   return (
-    <main className="min-h-screen" style={{backgroundColor: '#f8f7f4'}}>
+    <main className="min-h-screen" style={{backgroundColor: '#fffaf8'}}>
       <Navbar />
       <Suspense fallback={<div className="p-10 text-sm text-gray-400">Yükleniyor...</div>}>
         <MesleklerIcerik />

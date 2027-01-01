@@ -38,7 +38,7 @@ export default function Iletisim() {
   }
 
   return (
-    <main className="min-h-screen" style={{backgroundColor: '#f8f7f4'}}>
+    <main className="min-h-screen" style={{backgroundColor: '#fffaf8'}}>
       <Navbar />
 
       <section className="max-w-2xl mx-auto px-6 pt-12 md:pt-20 pb-16">
@@ -82,7 +82,7 @@ export default function Iletisim() {
 
             {hata && <p role="alert" className="text-sm text-red-700">{hata}</p>}
 
-            <button type="submit" disabled={durum === 'gonderiliyor'} className="px-6 py-3.5 rounded-xl text-base font-medium text-white disabled:opacity-60" style={{backgroundColor: '#1f2937'}}>
+            <button type="submit" disabled={durum === 'gonderiliyor'} className="px-6 py-3.5 rounded-xl text-base font-medium text-white disabled:opacity-60" style={{backgroundColor: '#1b2845'}}>
               {durum === 'gonderiliyor' ? 'Gönderiliyor...' : 'Gönder'}
             </button>
             <p className="text-sm text-gray-500">

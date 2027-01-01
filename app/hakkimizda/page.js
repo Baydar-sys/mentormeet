@@ -8,7 +8,7 @@ export const metadata = {
 
 export default function Hakkimizda() {
   return (
-    <main className="min-h-screen" style={{backgroundColor: '#f8f7f4'}}>
+    <main className="min-h-screen" style={{backgroundColor: '#fffaf8'}}>
       <Navbar />
 
       <section className="max-w-3xl mx-auto px-6 pt-12 md:pt-20 pb-16">
@@ -60,7 +60,7 @@ export default function Hakkimizda() {
           ))}
         </div>
 
-        <div className="bg-gray-900 rounded-2xl p-6 md:p-8 text-center">
+        <div className="bg-[#1b2845] rounded-2xl p-6 md:p-8 text-center">
           <h2 className="text-xl font-semibold text-white mb-2">Sen de katıl</h2>
           <p className="text-gray-400 text-sm mb-6">Öğrenci ya da mentor olarak topluluğumuza katıl.</p>
           <div className="flex flex-col sm:flex-row gap-3 justify-center">

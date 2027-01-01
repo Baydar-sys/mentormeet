@@ -28,10 +28,10 @@ if (rol === 'admin') {
   }
 
   return (
-    <main className="min-h-screen flex" style={{backgroundColor: '#f8f7f4'}}>
+    <main className="min-h-screen flex" style={{backgroundColor: '#fffaf8'}}>
 
       {/* Sol panel - masaüstünde görünür */}
-      <div className="hidden md:flex w-1/2 bg-gray-900 flex-col justify-between p-12">
+      <div className="hidden md:flex w-1/2 bg-[#1b2845] flex-col justify-between p-12">
         <a href="/" className="font-semibold text-white text-lg">MentorMeet</a>
         <div>
           <h2 className="text-3xl font-semibold text-white mb-4 leading-snug">Hoş geldin</h2>
@@ -44,7 +44,7 @@ if (rol === 'admin') {
       <div className="flex-1 flex flex-col">
 
         {/* Mobil üst bar */}
-        <div className="md:hidden bg-gray-900 px-6 py-24 text-center">
+        <div className="md:hidden bg-[#1b2845] px-6 py-24 text-center">
   <a href="/" className="font-semibold text-white text-xl">MentorMeet</a>
   <p className="text-gray-400 text-sm mt-2">Hoş geldin</p>
 </div>
@@ -79,7 +79,7 @@ if (rol === 'admin') {
               <button
   onClick={girisYap}
   className="py-3 rounded-xl text-sm font-medium text-white"
-  style={{backgroundColor: '#1f2937'}}
+  style={{backgroundColor: '#1b2845'}}
 >
   Giriş yap
 </button>

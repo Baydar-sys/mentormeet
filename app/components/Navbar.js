@@ -71,7 +71,7 @@ export default function Navbar() {
           <a href="/mesajlar" className="flex items-center gap-1.5 text-sm text-gray-600 hover:text-black">
             Mesajlar
             {okunmamisMesaj > 0 && (
-              <span className="bg-black text-white text-xs w-5 h-5 rounded-full flex items-center justify-center">
+              <span className="bg-[#1b2845] text-white text-xs w-5 h-5 rounded-full flex items-center justify-center">
                 {okunmamisMesaj}
               </span>
             )}
@@ -90,7 +90,7 @@ export default function Navbar() {
               await supabase.auth.signOut()
               window.location.href = '/'
             }}
-            className="text-sm px-3 py-2 rounded-lg text-white" style={{backgroundColor: '#1f2937'}}
+            className="text-sm px-3 py-2 rounded-lg text-white" style={{backgroundColor: '#1b2845'}}
           >
             Çıkış
           </button>
@@ -98,7 +98,7 @@ export default function Navbar() {
       ) : (
         <div className="flex gap-4 items-center">
           <a href="/giris" className="text-sm text-gray-600 hover:text-black">Giriş yap</a>
-          <a href="/kayit" className="text-sm bg-black text-white px-4 py-2 rounded-lg hover:bg-gray-800">
+          <a href="/kayit" className="text-sm font-semibold bg-[#ff7a59] text-[#1a2744] px-4 py-2 rounded-lg hover:brightness-110">
             Kayıt ol
           </a>
         </div>

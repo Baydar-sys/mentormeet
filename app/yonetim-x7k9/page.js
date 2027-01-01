@@ -51,21 +51,15 @@ export default function Admin() {
   async function basvuruGuncelle(id, yeniDurum) {
     const basvuru = basvurular.find(b => b.id === id)
 
-    await supabase.from('mentor_basvurulari').update({ durum: yeniDurum }).eq('id', id)
-
     if (yeniDurum === 'onaylandi' && basvuru) {
+      const { data: { session } } = await supabase.auth.getSession()
       const res = await fetch('/api/admin', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          email: basvuru.email,
-          isim: basvuru.isim,
-          soyisim: basvuru.soyisim,
-          unvan: basvuru.unvan,
-          firma: basvuru.firma,
-          sektor: basvuru.sektor,
-          deneyim: basvuru.deneyim,
-        })
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: 'Bearer ' + (session?.access_token || ''),
+        },
+        body: JSON.stringify({ basvuruId: id })
       })
       const data = await res.json()
       if (data.error) {
@@ -75,12 +69,18 @@ export default function Admin() {
       alert(basvuru.email + ' adresine davet e-postası gönderildi!')
     }
 
+    const { error } = await supabase.from('mentor_basvurulari').update({ durum: yeniDurum }).eq('id', id)
+    if (error) {
+      alert('Durum kaydedilemedi: ' + error.message)
+      return
+    }
+
     setBasvurular(basvurular.map(b => b.id === id ? { ...b, durum: yeniDurum } : b))
   }
 
   if (!kullanici) {
     return (
-      <main className="min-h-screen" style={{backgroundColor: '#f8f7f4'}}>
+      <main className="min-h-screen" style={{backgroundColor: '#fffaf8'}}>
         <p className="text-sm text-gray-400">Yükleniyor...</p>
       </main>
     )
@@ -99,7 +99,7 @@ export default function Admin() {
   }
 
   return (
-    <main className="min-h-screen" style={{backgroundColor: '#f8f7f4'}}>
+    <main className="min-h-screen" style={{backgroundColor: '#fffaf8'}}>
       <nav className="bg-white border-b border-gray-200 px-6 py-4 flex justify-between items-center">
         <span className="font-semibold text-lg text-black">MentorMeet Admin</span>
         <a href="/" className="text-sm text-gray-500 hover:text-black">Siteye dön</a>
@@ -164,7 +164,7 @@ export default function Admin() {
                   )}
                   {b.durum === 'bekliyor' && (
                     <div className="flex gap-2">
-                      <button onClick={() => basvuruGuncelle(b.id, 'onaylandi')} className="flex-1 text-xs bg-black text-white py-2 rounded-lg hover:bg-gray-800">
+                      <button onClick={() => basvuruGuncelle(b.id, 'onaylandi')} className="flex-1 text-xs bg-[#1b2845] text-white py-2 rounded-lg hover:bg-[#2a3a60]">
                         Onayla
                       </button>
                       <button onClick={() => basvuruGuncelle(b.id, 'reddedildi')} className="flex-1 text-xs border border-gray-200 py-2 rounded-lg hover:bg-gray-50">

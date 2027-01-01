@@ -8,7 +8,7 @@ export const metadata = {
 
 export default function Gizlilik() {
   return (
-    <main className="min-h-screen" style={{backgroundColor: '#f8f7f4'}}>
+    <main className="min-h-screen" style={{backgroundColor: '#fffaf8'}}>
       <Navbar />
 
       <section className="max-w-3xl mx-auto px-6 pt-12 md:pt-20 pb-16">

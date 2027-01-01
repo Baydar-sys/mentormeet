@@ -30,8 +30,8 @@ export default function Kayit() {
   }
 
   return (
-    <main className="min-h-screen flex" style={{backgroundColor: '#f8f7f4'}}>
-      <div className="hidden lg:flex w-1/2 bg-gray-900 flex-col justify-between p-12">
+    <main className="min-h-screen flex" style={{backgroundColor: '#fffaf8'}}>
+      <div className="hidden lg:flex w-1/2 bg-[#1b2845] flex-col justify-between p-12">
         <a href="/" className="font-semibold text-white text-lg">MentorMeet</a>
         <div>
           <h2 className="text-3xl font-semibold text-white mb-4 leading-snug">Doğru kararı vermek için doğru insanlarla konuş</h2>
@@ -53,7 +53,7 @@ export default function Kayit() {
           </div>
 
           <div className="flex gap-3 mb-6">
-            <button onClick={() => { setRol('ogrenci'); setEgitim('') }} className={'flex-1 py-3 rounded-xl text-sm border-2 transition-all ' + (rol === 'ogrenci' ? 'border-black bg-black text-white' : 'border-gray-200 text-gray-600 hover:border-gray-400')}>Öğrenci</button>
+            <button onClick={() => { setRol('ogrenci'); setEgitim('') }} className={'flex-1 py-3 rounded-xl text-sm border-2 transition-all ' + (rol === 'ogrenci' ? 'border-black bg-[#1b2845] text-white' : 'border-gray-200 text-gray-600 hover:border-gray-400')}>Öğrenci</button>
             <a href="/mentor-ol" className="flex-1 py-3 rounded-xl text-sm border-2 border-gray-200 text-gray-600 hover:border-gray-400 text-center">Mentor</a>
           </div>
 
@@ -66,7 +66,7 @@ export default function Kayit() {
             {rol === 'ogrenci' && (
               <div className="flex gap-2">
                 {['Lise', 'Üniversite', 'Mezun'].map((s) => (
-                  <button key={s} onClick={() => setEgitim(s)} className={'flex-1 py-3 rounded-xl text-sm border transition-all ' + (egitim === s ? 'bg-black text-white border-black' : 'bg-white text-gray-600 border-gray-200 hover:border-gray-400')}>{s}</button>
+                  <button key={s} onClick={() => setEgitim(s)} className={'flex-1 py-3 rounded-xl text-sm border transition-all ' + (egitim === s ? 'bg-[#1b2845] text-white border-black' : 'bg-white text-gray-600 border-gray-200 hover:border-gray-400')}>{s}</button>
                 ))}
               </div>
             )}
@@ -76,7 +76,7 @@ export default function Kayit() {
             <button
   onClick={kayitOl}
   className="py-3 rounded-xl text-sm font-medium text-white mt-1"
-  style={{backgroundColor: '#1f2937'}}
+  style={{backgroundColor: '#1b2845'}}
 >
   Kayıt ol
 </button>

@@ -131,10 +131,10 @@ export default function ProfilDuzenle() {
   }
 
   return (
-    <main className="min-h-screen" style={{backgroundColor: '#f8f7f4'}}>
+    <main className="min-h-screen" style={{backgroundColor: '#fffaf8'}}>
       <Navbar />
       <div className="max-w-2xl mx-auto px-6 py-10">
-        <a href="/dashboard/mentor" className="inline-flex items-center gap-2 text-sm text-white px-4 py-2 rounded-lg mb-6" style={{backgroundColor: '#1f2937'}}>
+        <a href="/dashboard/mentor" className="inline-flex items-center gap-2 text-sm text-white px-4 py-2 rounded-lg mb-6" style={{backgroundColor: '#1b2845'}}>
           ← Dashboard'a dön
         </a>
         <h1 className="text-xl font-semibold text-black mb-1">Profilini düzenle</h1>
@@ -185,7 +185,7 @@ export default function ProfilDuzenle() {
               {sektorler.map((s) => (
                 <button key={s} onClick={() => setSektor(s)}
                   className={'px-4 py-2 rounded-lg text-sm border transition-all ' + (sektor === s ? 'text-white border-transparent' : 'bg-white text-gray-600 border-gray-200 hover:border-gray-400')}
-                  style={sektor === s ? {backgroundColor: '#1f2937'} : {}}>
+                  style={sektor === s ? {backgroundColor: '#1b2845'} : {}}>
                   {s}
                 </button>
               ))}
@@ -198,7 +198,7 @@ export default function ProfilDuzenle() {
               {deneyimler.map((d) => (
                 <button key={d} onClick={() => setDeneyim(d)}
                   className={'flex-1 py-2.5 rounded-lg text-sm border transition-all ' + (deneyim === d ? 'text-white border-transparent' : 'bg-white text-gray-600 border-gray-200 hover:border-gray-400')}
-                  style={deneyim === d ? {backgroundColor: '#1f2937'} : {}}>
+                  style={deneyim === d ? {backgroundColor: '#1b2845'} : {}}>
                   {d}
                 </button>
               ))}
@@ -211,7 +211,7 @@ export default function ProfilDuzenle() {
               {gunler.map((g) => (
                 <button key={g} onClick={() => gunToggle(g)}
                   className={'px-3 py-2 rounded-lg text-sm border transition-all ' + (musaitGunler.includes(g) ? 'text-white border-transparent' : 'bg-white text-gray-600 border-gray-200 hover:border-gray-400')}
-                  style={musaitGunler.includes(g) ? {backgroundColor: '#1f2937'} : {}}>
+                  style={musaitGunler.includes(g) ? {backgroundColor: '#1b2845'} : {}}>
                   {g}
                 </button>
               ))}
@@ -230,7 +230,7 @@ export default function ProfilDuzenle() {
               rows={4} className="w-full border border-gray-200 rounded-lg px-4 py-3 text-sm text-black outline-none focus:border-black resize-none" />
           </div>
 
-          <button onClick={kaydet} className="py-3 rounded-lg text-sm text-white" style={{backgroundColor: '#1f2937'}}>
+          <button onClick={kaydet} className="py-3 rounded-lg text-sm text-white" style={{backgroundColor: '#1b2845'}}>
             Kaydet
           </button>
 
@@ -241,7 +241,7 @@ export default function ProfilDuzenle() {
           <h2 className="text-base font-semibold text-black">Şifre değiştir</h2>
           <input type="password" placeholder="Yeni şifre" value={yeniSifre} onChange={(e) => setYeniSifre(e.target.value)}
             className="w-full border border-gray-200 rounded-lg px-3 py-3 text-sm text-black outline-none focus:border-black" />
-          <button onClick={sifreDegistir} className="py-3 rounded-lg text-sm text-white" style={{backgroundColor: '#1f2937'}}>
+          <button onClick={sifreDegistir} className="py-3 rounded-lg text-sm text-white" style={{backgroundColor: '#1b2845'}}>
             Şifreyi güncelle
           </button>
         </div>

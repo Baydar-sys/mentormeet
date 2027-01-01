@@ -142,7 +142,7 @@ export default function MentorProfil() {
 
   if (!mentor) {
     return (
-      <main className="min-h-screen" style={{backgroundColor: '#f8f7f4'}}>
+      <main className="min-h-screen" style={{backgroundColor: '#fffaf8'}}>
         <Navbar />
         <div className="flex items-center justify-center py-24">
           <p className="text-gray-400 text-sm">Profil yükleniyor...</p>
@@ -152,7 +152,7 @@ export default function MentorProfil() {
   }
 
   return (
-    <main className="min-h-screen" style={{backgroundColor: '#f8f7f4'}}>
+    <main className="min-h-screen" style={{backgroundColor: '#fffaf8'}}>
       <Navbar />
 <div className="max-w-3xl mx-auto px-6 pt-6">
   <button onClick={() => window.history.back()} className="text-sm text-gray-400 hover:text-black">
@@ -173,11 +173,11 @@ export default function MentorProfil() {
                 )}
               </div>
               {kullanici && kullanici.user_metadata?.rol !== 'mentor' ? (
-                <button onClick={() => setModalAcik(true)} className="bg-black text-white px-6 py-2.5 rounded-lg text-sm font-medium hover:bg-gray-800">
+                <button onClick={() => setModalAcik(true)} className="bg-[#1b2845] text-white px-6 py-2.5 rounded-lg text-sm font-medium hover:bg-[#2a3a60]">
                   Görüşme talep et
                 </button>
               ) : !kullanici ? (
-                <a href="/giris" className="bg-black text-white px-6 py-2.5 rounded-lg text-sm font-medium hover:bg-gray-800">
+                <a href="/giris" className="bg-[#1b2845] text-white px-6 py-2.5 rounded-lg text-sm font-medium hover:bg-[#2a3a60]">
                   Giriş yap
                 </a>
               ) : null}
@@ -208,7 +208,7 @@ export default function MentorProfil() {
               {gunSirasi.map((gun, i) => (
                 <div key={gun} className="text-center">
                   <p className="text-xs text-gray-400 mb-2">{gunKisa[i]}</p>
-                  <div className={'w-full aspect-square rounded-lg flex items-center justify-center text-xs font-medium ' + (mentor.musait_gunler.includes(gun) ? 'bg-black text-white' : 'bg-gray-100 text-gray-300')}>
+                  <div className={'w-full aspect-square rounded-lg flex items-center justify-center text-xs font-medium ' + (mentor.musait_gunler.includes(gun) ? 'bg-[#1b2845] text-white' : 'bg-gray-100 text-gray-300')}>
                     {mentor.musait_gunler.includes(gun) ? '✓' : ''}
                   </div>
                 </div>
@@ -300,7 +300,7 @@ export default function MentorProfil() {
       </div>
 
       {modalAcik && (
-        <div className="fixed inset-0 bg-black bg-opacity-40 flex items-center justify-center z-50 px-4">
+        <div className="fixed inset-0 bg-[#1b2845]/50 flex items-center justify-center z-50 px-4">
           <div className="bg-white rounded-2xl p-6 w-full max-w-md">
             {gonderildi ? (
               <div className="text-center py-4">
@@ -309,7 +309,7 @@ export default function MentorProfil() {
                 </div>
                 <h3 className="text-lg font-semibold text-black mb-2">Talep gönderildi!</h3>
                 <p className="text-sm text-gray-400 mb-4">{mentor.isim} talebini inceleyecek.</p>
-                <button onClick={() => { setModalAcik(false); setGonderildi(false); setMesaj('') }} className="bg-black text-white px-6 py-2.5 rounded-lg text-sm hover:bg-gray-800">Tamam</button>
+                <button onClick={() => { setModalAcik(false); setGonderildi(false); setMesaj('') }} className="bg-[#1b2845] text-white px-6 py-2.5 rounded-lg text-sm hover:bg-[#2a3a60]">Tamam</button>
               </div>
             ) : (
               <>
@@ -319,7 +319,7 @@ export default function MentorProfil() {
                 {hata && <p className="text-sm text-red-500 mb-3">{hata}</p>}
                 <div className="flex gap-3">
                   <button onClick={() => setModalAcik(false)} className="flex-1 border border-gray-200 py-2.5 rounded-lg text-sm hover:bg-gray-50">İptal</button>
-                  <button onClick={talepGonder} className="flex-1 bg-black text-white py-2.5 rounded-lg text-sm hover:bg-gray-800">Gönder</button>
+                  <button onClick={talepGonder} className="flex-1 bg-[#1b2845] text-white py-2.5 rounded-lg text-sm hover:bg-[#2a3a60]">Gönder</button>
                 </div>
               </>
             )}
@@ -328,7 +328,7 @@ export default function MentorProfil() {
       )}
 
       {yorumModalAcik && (
-        <div className="fixed inset-0 bg-black bg-opacity-40 flex items-center justify-center z-50 px-4">
+        <div className="fixed inset-0 bg-[#1b2845]/50 flex items-center justify-center z-50 px-4">
           <div className="bg-white rounded-2xl p-6 w-full max-w-md">
             <h3 className="text-lg font-semibold text-black mb-1">{mentor.isim} için değerlendirme yaz</h3>
             <p className="text-sm text-gray-400 mb-4">Deneyimini diğer öğrencilerle paylaş.</p>
@@ -336,7 +336,7 @@ export default function MentorProfil() {
               <p className="text-xs font-medium text-gray-500 mb-2">Puan</p>
               <div className="flex gap-2">
                 {[1,2,3,4,5].map((p) => (
-                  <button key={p} onClick={() => setYeniPuan(p)} className={'w-10 h-10 rounded-lg text-sm font-medium border transition-all ' + (yeniPuan >= p ? 'bg-black text-white border-black' : 'bg-white text-gray-400 border-gray-200')}>
+                  <button key={p} onClick={() => setYeniPuan(p)} className={'w-10 h-10 rounded-lg text-sm font-medium border transition-all ' + (yeniPuan >= p ? 'bg-[#1b2845] text-white border-black' : 'bg-white text-gray-400 border-gray-200')}>
                     {p}
                   </button>
                 ))}
@@ -346,7 +346,7 @@ export default function MentorProfil() {
             {yorumMesaj && <p className="text-sm text-red-500 mb-3">{yorumMesaj}</p>}
             <div className="flex gap-3">
               <button onClick={() => setYorumModalAcik(false)} className="flex-1 border border-gray-200 py-2.5 rounded-lg text-sm hover:bg-gray-50">İptal</button>
-              <button onClick={yorumGonder} className="flex-1 bg-black text-white py-2.5 rounded-lg text-sm hover:bg-gray-800">Gönder</button>
+              <button onClick={yorumGonder} className="flex-1 bg-[#1b2845] text-white py-2.5 rounded-lg text-sm hover:bg-[#2a3a60]">Gönder</button>
             </div>
           </div>
         </div>

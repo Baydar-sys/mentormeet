@@ -53,55 +53,30 @@ export default function MentorDashboard() {
     if (!error) {
       setTalepler(talepler.filter(t => t.id !== talepId))
 
-      const { data: mentorProfil } = await supabase
-        .from('mentorlar')
-        .select('isim, soyisim')
-        .eq('kullanici_id', (await supabase.auth.getUser()).data.user.id)
-        .single()
-
-      const mentorIsim = mentorProfil ? mentorProfil.isim + ' ' + mentorProfil.soyisim : 'Mentor'
-
       if (yeniDurum === 'onaylandi') {
         setOnayliGorusmeler(prev => [...prev, { ...talep, durum: 'onaylandi' }])
-        await fetch('/api/bildirim', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            to: talep?.ogrenci_email || 'mehmetbaydar183@gmail.com',
-            konu: 'Görüşme talebiniz onaylandı! 🎉',
-            icerik: `<div style="font-family: sans-serif; max-width: 480px; margin: 0 auto; padding: 32px;">
-              <h1 style="font-size: 24px; font-weight: 600; color: #000; margin-bottom: 8px;">Talebiniz onaylandı!</h1>
-              <p style="color: #6b7280; font-size: 14px; line-height: 1.6; margin-bottom: 16px;"><strong>${mentorIsim}</strong> görüşme talebinizi onayladı.</p>
-              <a href="https://mentormeet-phi.vercel.app/mesajlar" style="background: #000; color: #fff; padding: 12px 24px; border-radius: 8px; text-decoration: none; font-size: 14px;">Mesajlara git</a>
-            </div>`
-          })
-        })
-      } else if (yeniDurum === 'reddedildi') {
-        await fetch('/api/bildirim', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            to: talep?.ogrenci_email || 'mehmetbaydar183@gmail.com',
-            konu: 'Görüşme talebiniz hakkında bilgi',
-            icerik: `<div style="font-family: sans-serif; max-width: 480px; margin: 0 auto; padding: 32px;">
-              <h1 style="font-size: 24px; font-weight: 600; color: #000; margin-bottom: 8px;">Talep güncellemesi</h1>
-              <p style="color: #6b7280; font-size: 14px; line-height: 1.6; margin-bottom: 16px;">Üzgünüz, <strong>${mentorIsim}</strong> şu an için görüşme talebinizi karşılayamıyor.</p>
-              <a href="https://mentormeet-phi.vercel.app/meslekler" style="background: #000; color: #fff; padding: 12px 24px; border-radius: 8px; text-decoration: none; font-size: 14px;">Diğer mentorlara bak</a>
-            </div>`
-          })
-        })
       }
+
+      const { data: { session } } = await supabase.auth.getSession()
+      await fetch('/api/bildirim', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: 'Bearer ' + (session?.access_token || ''),
+        },
+        body: JSON.stringify({ talepId })
+      })
     }
   }
 
   return (
-   <main className="min-h-screen" style={{backgroundColor: '#f8f7f4'}}>
+   <main className="min-h-screen" style={{backgroundColor: '#fffaf8'}}>
       <Navbar />
 
       <div className="max-w-4xl mx-auto px-4 md:px-6 py-8 md:py-10">
 
-        <div className="bg-gray-900 rounded-2xl p-6 mb-6 flex items-center gap-4">
-          <div className="w-14 h-14 rounded-xl bg-gray-700 flex items-center justify-center text-xl font-semibold text-white overflow-hidden shrink-0">
+        <div className="bg-[#1b2845] rounded-2xl p-6 mb-6 flex items-center gap-4">
+          <div className="w-14 h-14 rounded-xl bg-[#33436b] flex items-center justify-center text-xl font-semibold text-white overflow-hidden shrink-0">
             {avatarUrl ? (
               <img src={avatarUrl} alt="avatar" className="w-full h-full object-cover" />
             ) : (
@@ -124,7 +99,7 @@ export default function MentorDashboard() {
             <div className="flex items-center gap-2 mb-4">
               <h2 className="text-base font-semibold text-black">Görüşme talepleri</h2>
               {talepler.length > 0 && (
-                <span className="bg-black text-white text-xs w-5 h-5 rounded-full flex items-center justify-center">
+                <span className="bg-[#1b2845] text-white text-xs w-5 h-5 rounded-full flex items-center justify-center">
                   {talepler.length}
                 </span>
               )}
@@ -145,10 +120,10 @@ export default function MentorDashboard() {
                     </div>
                     <p className="text-sm text-gray-500 mb-3 leading-relaxed">{t.mesaj}</p>
                     <div className="flex gap-2">
-                      <button onClick={() => talepGuncelle(t.id, 'onaylandi')} className="flex-1 text-xs bg-black text-white py-2 rounded-lg hover:bg-gray-800">
+                      <button onClick={() => talepGuncelle(t.id, 'onaylandi')} className="flex-1 text-xs bg-[#1b2845] text-white py-2 rounded-lg hover:bg-[#2a3a60]">
                         Kabul et
                       </button>
-                      <button onClick={() => talepGuncelle(t.id, 'reddedildi')} className="flex-1 text-xs bg-black border-gray-200 py-2 rounded-lg hover:bg-gray-50">
+                      <button onClick={() => talepGuncelle(t.id, 'reddedildi')} className="flex-1 text-xs bg-[#1b2845] border-gray-200 py-2 rounded-lg hover:bg-gray-50">
                         Reddet
                       </button>
                     </div>

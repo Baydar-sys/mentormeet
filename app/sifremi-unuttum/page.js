@@ -26,8 +26,8 @@ export default function SifremiUnuttum() {
   }
 
   return (
-   <main className="min-h-screen" style={{backgroundColor: '#f8f7f4'}}>
-      <div className="hidden md:flex w-1/2 bg-gray-900 flex-col justify-between p-12">
+   <main className="min-h-screen" style={{backgroundColor: '#fffaf8'}}>
+      <div className="hidden md:flex w-1/2 bg-[#1b2845] flex-col justify-between p-12">
         <a href="/" className="font-semibold text-white text-lg">MentorMeet</a>
         <div>
           <h2 className="text-3xl font-semibold text-white mb-4 leading-snug">Şifreni sıfırla</h2>
@@ -58,7 +58,7 @@ export default function SifremiUnuttum() {
               <div className="flex flex-col gap-3">
                 <input type="email" placeholder="E-posta" value={email} onChange={(e) => setEmail(e.target.value)} onKeyDown={(e) => e.key === 'Enter' && sifreSifirla()}
                   className="border border-gray-200 rounded-xl px-4 py-3 text-sm text-black outline-none focus:border-black" />
-                <button onClick={sifreSifirla} className="bg-black text-white py-3 rounded-xl text-sm font-medium hover:bg-gray-800">
+                <button onClick={sifreSifirla} className="bg-[#1b2845] text-white py-3 rounded-xl text-sm font-medium hover:bg-[#2a3a60]">
                   Sıfırlama bağlantısı gönder
                 </button>
               </div>

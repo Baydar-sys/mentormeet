@@ -47,7 +47,7 @@ export default function MentorOl() {
           <p className="text-sm text-gray-400 mb-6">
             Başvurunu inceleyip en kısa sürede e-posta ile dönüş yapacağız. Teşekkürler!
           </p>
-          <a href="/" className="bg-black text-white px-6 py-3 rounded-xl text-sm font-medium hover:bg-gray-800">
+          <a href="/" className="bg-[#1b2845] text-white px-6 py-3 rounded-xl text-sm font-medium hover:bg-[#2a3a60]">
             Ana sayfaya dön
           </a>
         </div>
@@ -56,10 +56,10 @@ export default function MentorOl() {
   }
 
   return (
-    <main className="min-h-screen flex" style={{backgroundColor: '#f8f7f4'}}>
+    <main className="min-h-screen flex" style={{backgroundColor: '#fffaf8'}}>
 
       {/* Sol panel */}
-      <div className="hidden lg:flex w-1/2 bg-gray-900 flex-col justify-between p-12">
+      <div className="hidden lg:flex w-1/2 bg-[#1b2845] flex-col justify-between p-12">
         <a href="/" className="font-semibold text-white text-lg">MentorMeet</a>
         <div>
           <h2 className="text-3xl font-semibold text-white mb-4 leading-snug">
@@ -70,7 +70,7 @@ export default function MentorOl() {
           </p>
           <div className="flex flex-col gap-4">
             <div className="flex items-start gap-3">
-              <div className="w-8 h-8 bg-white bg-opacity-10 rounded-lg flex items-center justify-center shrink-0 mt-0.5">
+              <div className="w-8 h-8 bg-white/10 rounded-lg flex items-center justify-center shrink-0 mt-0.5">
                 <span className="text-white text-sm">1</span>
               </div>
               <div>
@@ -79,7 +79,7 @@ export default function MentorOl() {
               </div>
             </div>
             <div className="flex items-start gap-3">
-              <div className="w-8 h-8 bg-white bg-opacity-10 rounded-lg flex items-center justify-center shrink-0 mt-0.5">
+              <div className="w-8 h-8 bg-white/10 rounded-lg flex items-center justify-center shrink-0 mt-0.5">
                 <span className="text-white text-sm">2</span>
               </div>
               <div>
@@ -88,7 +88,7 @@ export default function MentorOl() {
               </div>
             </div>
             <div className="flex items-start gap-3">
-              <div className="w-8 h-8 bg-white bg-opacity-10 rounded-lg flex items-center justify-center shrink-0 mt-0.5">
+              <div className="w-8 h-8 bg-white/10 rounded-lg flex items-center justify-center shrink-0 mt-0.5">
                 <span className="text-white text-sm">3</span>
               </div>
               <div>
@@ -98,7 +98,7 @@ export default function MentorOl() {
             </div>
           </div>
         </div>
-        <p className="text-xs text-gray-600">© 2025 MentorMeet</p>
+        <p className="text-xs text-gray-400">© 2027 MentorMeet</p>
       </div>
 
       {/* Sağ panel */}
@@ -137,7 +137,7 @@ export default function MentorOl() {
               <div className="flex flex-wrap gap-2">
                 {sektorler.map((s) => (
                   <button key={s} onClick={() => setSektor(s)}
-                    className={'px-4 py-2 rounded-lg text-sm border transition-all ' + (sektor === s ? 'bg-black text-white border-black' : 'bg-white text-gray-600 border-gray-200 hover:border-gray-400')}>
+                    className={'px-4 py-2 rounded-lg text-sm border transition-all ' + (sektor === s ? 'bg-[#1b2845] text-white border-black' : 'bg-white text-gray-600 border-gray-200 hover:border-gray-400')}>
                     {s}
                   </button>
                 ))}
@@ -150,7 +150,7 @@ export default function MentorOl() {
               <div className="flex gap-2">
                 {deneyimler.map((d) => (
                   <button key={d} onClick={() => setDeneyim(d)}
-                    className={'flex-1 py-2.5 rounded-xl text-sm border transition-all ' + (deneyim === d ? 'bg-black text-white border-black' : 'bg-white text-gray-600 border-gray-200 hover:border-gray-400')}>
+                    className={'flex-1 py-2.5 rounded-xl text-sm border transition-all ' + (deneyim === d ? 'bg-[#1b2845] text-white border-black' : 'bg-white text-gray-600 border-gray-200 hover:border-gray-400')}>
                     {d}
                   </button>
                 ))}
@@ -168,7 +168,7 @@ export default function MentorOl() {
                 rows={4} className="w-full border border-gray-200 rounded-xl px-4 py-3 text-sm text-black outline-none focus:border-black resize-none" />
             </div>
 
-            <button onClick={basvur} className="py-3 rounded-xl text-sm font-medium text-white mt-1" style={{backgroundColor: '#1f2937'}}>
+            <button onClick={basvur} className="py-3 rounded-xl text-sm font-medium text-white mt-1" style={{backgroundColor: '#1b2845'}}>
   Başvur
 </button>
 

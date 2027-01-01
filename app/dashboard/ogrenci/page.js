@@ -135,11 +135,11 @@ export default function OgrenciDashboard() {
   }
 
   return (
-    <main className="min-h-screen" style={{backgroundColor: '#f8f7f4'}}>
+    <main className="min-h-screen" style={{backgroundColor: '#fffaf8'}}>
       <Navbar />
       <div className="max-w-4xl mx-auto px-4 md:px-6 py-8 md:py-10">
 
-        <div className="bg-gray-900 rounded-2xl p-6 md:p-8 mb-8 flex justify-between items-center">
+        <div className="bg-[#1b2845] rounded-2xl p-6 md:p-8 mb-8 flex justify-between items-center">
           <div>
             <p className="text-gray-400 text-sm mb-1">Hoş geldin</p>
             <h1 className="text-2xl font-semibold text-white mb-2">{isim}</h1>
@@ -239,7 +239,7 @@ export default function OgrenciDashboard() {
       </div>
 
       {yorumModal && (
-        <div className="fixed inset-0 bg-black bg-opacity-40 flex items-center justify-center z-50 px-4">
+        <div className="fixed inset-0 bg-[#1b2845]/50 flex items-center justify-center z-50 px-4">
           <div className="bg-white rounded-2xl p-6 w-full max-w-md">
             <h3 className="text-lg font-semibold text-black mb-1">
               {mentorBilgileri[yorumModal.mentor_id]?.isim} için değerlendirme
@@ -250,7 +250,7 @@ export default function OgrenciDashboard() {
               <div className="flex gap-2">
                 {[1,2,3,4,5].map((p) => (
                   <button key={p} onClick={() => setYeniPuan(p)}
-                    className={'w-10 h-10 rounded-lg text-sm font-medium border transition-all ' + (yeniPuan >= p ? 'bg-black text-white border-black' : 'bg-white text-gray-400 border-gray-200')}>
+                    className={'w-10 h-10 rounded-lg text-sm font-medium border transition-all ' + (yeniPuan >= p ? 'bg-[#1b2845] text-white border-black' : 'bg-white text-gray-400 border-gray-200')}>
                     {p}
                   </button>
                 ))}
@@ -266,7 +266,7 @@ export default function OgrenciDashboard() {
             {yorumMesaj && <p className="text-sm text-red-500 mb-3">{yorumMesaj}</p>}
             <div className="flex gap-3">
               <button onClick={() => setYorumModal(null)} className="flex-1 border border-gray-200 py-2.5 rounded-lg text-sm text-black hover:bg-gray-50">İptal</button>
-              <button onClick={yorumGonder} className="flex-1 bg-black text-white py-2.5 rounded-lg text-sm hover:bg-gray-800">Gönder</button>
+              <button onClick={yorumGonder} className="flex-1 bg-[#1b2845] text-white py-2.5 rounded-lg text-sm hover:bg-[#2a3a60]">Gönder</button>
             </div>
           </div>
         </div>

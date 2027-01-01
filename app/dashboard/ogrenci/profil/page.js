@@ -86,7 +86,7 @@ export default function OgrenciProfil() {
   }
 
   return (
-    <main className="min-h-screen" style={{backgroundColor: '#f8f7f4'}}>
+    <main className="min-h-screen" style={{backgroundColor: '#fffaf8'}}>
       <Navbar />
       <div className="max-w-2xl mx-auto px-6 py-10">
         <a href="/dashboard/mentor" className="inline-flex items-center gap-2 text-sm text-gray-600 border border-gray-200 px-4 py-2 rounded-lg hover:bg-gray-100 mb-6">
@@ -132,7 +132,7 @@ export default function OgrenciProfil() {
                   key={s}
                   onClick={() => setEgitim(s)}
                   className={'flex-1 py-2.5 rounded-lg text-sm border transition-all ' + (egitim === s ? 'text-white border-transparent' : 'bg-white text-gray-600 border-gray-200 hover:border-gray-400')}
-                  style={egitim === s ? {backgroundColor: '#1f2937'} : {}}
+                  style={egitim === s ? {backgroundColor: '#1b2845'} : {}}
                 >
                   {s}
                 </button>
@@ -154,7 +154,7 @@ export default function OgrenciProfil() {
                   key={a}
                   onClick={() => ilgiToggle(a)}
                   className={'px-4 py-2 rounded-lg text-sm border transition-all ' + (ilgiAlanlari.includes(a) ? 'text-white border-transparent' : 'bg-white text-gray-600 border-gray-200 hover:border-gray-400')}
-                  style={ilgiAlanlari.includes(a) ? {backgroundColor: '#1f2937'} : {}}
+                  style={ilgiAlanlari.includes(a) ? {backgroundColor: '#1b2845'} : {}}
                 >
                   {a}
                 </button>
@@ -162,7 +162,7 @@ export default function OgrenciProfil() {
             </div>
           </div>
 
-          <button onClick={kaydet} className="py-3 rounded-lg text-sm text-white" style={{backgroundColor: '#1f2937'}}>
+          <button onClick={kaydet} className="py-3 rounded-lg text-sm text-white" style={{backgroundColor: '#1b2845'}}>
             Kaydet
           </button>
 
@@ -173,7 +173,7 @@ export default function OgrenciProfil() {
           <h2 className="text-base font-semibold text-black">Şifre değiştir</h2>
           <input type="password" placeholder="Yeni şifre" value={yeniSifre} onChange={(e) => setYeniSifre(e.target.value)}
             className="w-full border border-gray-200 rounded-lg px-3 py-3 text-sm text-black outline-none focus:border-black" />
-          <button onClick={sifreDegistir} className="py-3 rounded-lg text-sm text-white" style={{backgroundColor: '#1f2937'}}>
+          <button onClick={sifreDegistir} className="py-3 rounded-lg text-sm text-white" style={{backgroundColor: '#1b2845'}}>
             Şifreyi güncelle
           </button>
         </div>

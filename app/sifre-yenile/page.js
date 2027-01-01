@@ -43,8 +43,8 @@ export default function SifreYenile() {
   }
 
   return (
-    <main className="min-h-screen" style={{backgroundColor: '#f8f7f4'}}>
-      <div className="hidden lg:flex w-1/2 bg-gray-900 flex-col justify-between p-12">
+    <main className="min-h-screen" style={{backgroundColor: '#fffaf8'}}>
+      <div className="hidden lg:flex w-1/2 bg-[#1b2845] flex-col justify-between p-12">
         <a href="/" className="font-semibold text-white text-lg">MentorMeet</a>
         <div>
           <h2 className="text-3xl font-semibold text-white mb-4 leading-snug">Yeni şifre belirle</h2>
@@ -68,7 +68,7 @@ export default function SifreYenile() {
     Profilini tamamla, öğrencilerden görüşme talepleri almaya başla ve deneyimlerini paylaş.
   </p>
   <div className="flex flex-col gap-3">
-    <a href="/giris" className="bg-black text-white px-6 py-3 rounded-xl text-sm font-medium hover:bg-gray-800">
+    <a href="/giris" className="bg-[#1b2845] text-white px-6 py-3 rounded-xl text-sm font-medium hover:bg-[#2a3a60]">
       Panele giriş yap
     </a>
     <a href="/mentor-ol" className="text-sm text-gray-400 hover:text-black">
@@ -97,7 +97,7 @@ export default function SifreYenile() {
                 />
                 <button
                   onClick={sifreGuncelle}
-                  className="bg-black text-white py-3 rounded-xl text-sm font-medium hover:bg-gray-800"
+                  className="bg-[#1b2845] text-white py-3 rounded-xl text-sm font-medium hover:bg-[#2a3a60]"
                 >
                   Şifremi güncelle
                 </button>

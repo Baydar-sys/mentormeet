@@ -27,7 +27,7 @@ export default function SSS() {
   ]
 
   return (
-    <main className="min-h-screen" style={{backgroundColor: '#f8f7f4'}}>
+    <main className="min-h-screen" style={{backgroundColor: '#fffaf8'}}>
       <Navbar />
 
       <section className="max-w-3xl mx-auto px-6 pt-12 md:pt-20 pb-16">
@@ -43,7 +43,7 @@ export default function SSS() {
           ))}
         </div>
 
-        <div className="mt-12 bg-gray-900 rounded-2xl p-6 md:p-8 text-center">
+        <div className="mt-12 bg-[#1b2845] rounded-2xl p-6 md:p-8 text-center">
           <h2 className="text-lg font-semibold text-white mb-2">Başka soruların mı var?</h2>
           <p className="text-gray-400 text-sm mb-4">Bize ulaş, en kısa sürede yanıt verelim.</p>
           <a href="/iletisim" className="inline-block px-6 py-2.5 rounded-lg text-sm font-medium bg-white text-black hover:bg-gray-100">

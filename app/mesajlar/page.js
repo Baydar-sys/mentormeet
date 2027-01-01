@@ -112,7 +112,7 @@ export default function Mesajlar() {
   }
 
   return (
-    <main className="min-h-screen" style={{backgroundColor: '#f8f7f4'}}>
+    <main className="min-h-screen" style={{backgroundColor: '#fffaf8'}}>
       <Navbar />
       <div className="max-w-5xl mx-auto px-4 md:px-6 py-6 md:py-10">
         <h1 className="text-xl font-semibold text-black mb-4 md:mb-6">Mesajlar</h1>
@@ -186,7 +186,7 @@ export default function Mesajlar() {
                   ) : (
                     mesajlar.map((m, i) => (
                       <div key={i} className={'flex flex-col ' + (m.gonderen_id === kullanici.id ? 'items-end' : 'items-start')}>
-                        <div className={'max-w-xs px-4 py-3 rounded-2xl text-sm leading-relaxed ' + (m.gonderen_id === kullanici.id ? 'bg-black text-white rounded-br-sm' : 'bg-white text-black rounded-bl-sm border border-gray-100 shadow-sm')}>
+                        <div className={'max-w-xs px-4 py-3 rounded-2xl text-sm leading-relaxed ' + (m.gonderen_id === kullanici.id ? 'bg-[#1b2845] text-white rounded-br-sm' : 'bg-white text-black rounded-bl-sm border border-gray-100 shadow-sm')}>
                           {m.icerik}
                         </div>
                         <div className="flex items-center gap-1 mt-1 px-1">
@@ -210,7 +210,7 @@ export default function Mesajlar() {
                     onKeyDown={(e) => e.key === 'Enter' && mesajGonder()}
                     className="flex-1 border border-gray-200 rounded-xl px-4 py-2.5 text-sm text-black outline-none focus:border-black"
                   />
-                  <button onClick={mesajGonder} className="bg-black text-white px-4 py-2.5 rounded-xl text-sm hover:bg-gray-800 font-medium shrink-0">
+                  <button onClick={mesajGonder} className="bg-[#1b2845] text-white px-4 py-2.5 rounded-xl text-sm hover:bg-[#2a3a60] font-medium shrink-0">
                     Gönder
                   </button>
                 </div>

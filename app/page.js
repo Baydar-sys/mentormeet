@@ -2,7 +2,33 @@
 
 import { useEffect, useState } from 'react'
 import { supabase } from '../lib/supabase'
-import Footer from './components/Footer'
+
+const LACIVERT = '#1b2845'
+const MERCAN = '#ff7a59'
+const METIN = '#1a2744'
+
+const adimlar = [
+  { baslik: 'Mesleği seç', aciklama: 'İlgilendiğin meslek alanını ve mentoru bul' },
+  { baslik: 'Görüşme talep et', aciklama: 'Kısa bir mesaj yaz, mentor seni onaylasın' },
+  { baslik: 'Konuş ve öğren', aciklama: 'Gerçek deneyimleri dinle, doğru kararı ver' },
+]
+
+const meslekler = [
+  { isim: 'Yazılım mühendisi', alan: 'Teknoloji' },
+  { isim: 'Doktor', alan: 'Sağlık' },
+  { isim: 'Mimar', alan: 'Tasarım' },
+  { isim: 'Avukat', alan: 'Hukuk' },
+  { isim: 'Öğretmen', alan: 'Eğitim' },
+  { isim: 'Psikolog', alan: 'Sağlık' },
+]
+
+const altLinkler = [
+  { href: '/hakkimizda', ad: 'Hakkımızda' },
+  { href: '/gizlilik', ad: 'Gizlilik' },
+  { href: '/sss', ad: 'SSS' },
+  { href: '/iletisim', ad: 'İletişim' },
+  { href: '/mentor-ol', ad: 'Mentor ol' },
+]
 
 export default function Home() {
   const [istatistik, setIstatistik] = useState({ mentor: null, gorusme: null })
@@ -18,105 +44,103 @@ export default function Home() {
         .select('*', { count: 'exact', head: true })
         .eq('durum', 'onaylandi')
 
-      setIstatistik({
-        mentor: mentorSayisi || 0,
-        gorusme: gorusmeSayisi || 0
-      })
+      setIstatistik({ mentor: mentorSayisi || 0, gorusme: gorusmeSayisi || 0 })
     }
     getir()
   }, [])
 
+  // Sayı yüklenene kadar "–" görünür, 0 olan istatistik hiç gösterilmez.
+  const sayilar = [
+    { sayi: istatistik.mentor, ad: 'aktif mentor' },
+    { sayi: 8, ad: 'meslek alanı' },
+    { sayi: istatistik.gorusme || 0, ad: 'görüşme yapıldı' },
+  ].filter((s) => s.sayi !== 0)
+
   return (
-   <main className="min-h-screen" style={{backgroundColor: '#f8f7f4'}}>
+    <main className="min-h-screen bg-white" style={{ color: METIN }}>
 
-      <nav className="px-6 py-4 flex justify-between items-center border-b border-gray-100">
-        <span className="font-semibold text-lg text-black">MentorMeet</span>
-        <div className="flex gap-3 items-center">
-          <a href="/giris" className="text-sm text-gray-600 hover:text-black">Giriş yap</a>
-          <a href="/kayit" className="text-sm px-4 py-2 rounded-lg text-white" style={{backgroundColor: '#1f2937'}}>
-  Kayıt ol
-</a>
-        </div>
-      </nav>
+      <div className="text-white" style={{ backgroundColor: LACIVERT }}>
+        <nav className="max-w-6xl mx-auto px-6 py-5 flex justify-between items-center gap-4">
+          <span className="font-bold text-xl">MentorMeet</span>
+          <div className="flex gap-4 md:gap-5 items-center">
+            <a href="/giris" className="text-base py-2 hover:underline">Giriş yap</a>
+            <a href="/kayit" className="text-base font-semibold px-5 py-2.5 rounded-xl hover:brightness-110" style={{ backgroundColor: MERCAN, color: METIN }}>Kayıt ol</a>
+          </div>
+        </nav>
 
-      <section className="max-w-4xl mx-auto px-6 pt-16 md:pt-24 pb-12 md:pb-16 text-center">
-     <div className="inline-block bg-gray-100 text-gray-600 text-xs px-3 py-1.5 rounded-full mb-4 md:mb-6">
-  Türkiye'nin ilk kariyer mentörlük platformu
-</div>
-       <h1 className="text-3xl md:text-5xl font-semibold mb-4 md:mb-6 leading-tight" style={{color: '#1a2744'}}>
-  Geleceğin Senin Ellerinde
-</h1>
-        <p className="text-gray-500 text-base md:text-lg mb-8 max-w-2xl mx-auto leading-relaxed">
-          Meslek sahipleri gerçek deneyimlerini seninle paylaşmak için burada.
-        </p>
-        <div className="flex flex-col sm:flex-row gap-3 justify-center mb-12 md:mb-16">
-          <a href="/kayit" className="px-8 py-3.5 rounded-lg text-sm font-medium text-white" style={{backgroundColor: '#1f2937'}}>
-  Hemen başla
-</a>
-          <a href="/meslekler" className="border border-gray-200 text-black px-8 py-3.5 rounded-lg text-sm font-medium hover:bg-gray-50">
-            Mentorları keşfet
-          </a>
-        </div>
-
-        <div className="flex justify-center gap-10 md:gap-16 mx-auto pb-12 md:pb-16 border-b border-gray-200">
-          {[
-            // Sayı yüklenene kadar "–" görünür, 0 olan istatistik hiç gösterilmez.
-            { sayi: istatistik.mentor, ad: 'Aktif mentor' },
-            { sayi: 8, ad: 'Meslek alanı' },
-            { sayi: istatistik.gorusme || 0, ad: 'Görüşme yapıldı' },
-          ].filter((s) => s.sayi !== 0).map((s) => (
-            <div key={s.ad}>
-              <p className="text-2xl md:text-3xl font-semibold text-black mb-1">{s.sayi ?? '–'}</p>
-              <p className="text-xs md:text-sm text-gray-500">{s.ad}</p>
+        <section className="max-w-6xl mx-auto px-6 pt-10 md:pt-14 pb-16 md:pb-22 flex flex-col md:flex-row items-center gap-12 md:gap-14">
+          <div className="flex-1 min-w-0">
+            <p className="text-[#c9d3e6] mb-5">Türkiye’nin ilk kariyer mentörlük platformu</p>
+            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold leading-[1.06] tracking-tight mb-6">Geleceğin Senin Ellerinde</h1>
+            <p className="text-lg md:text-xl text-[#c9d3e6] max-w-md mb-8">Meslek sahipleri gerçek deneyimlerini seninle paylaşmak için burada.</p>
+            <div className="flex flex-col sm:flex-row gap-3">
+              <a href="/kayit" className="text-center text-base font-semibold px-7 py-4 rounded-xl hover:brightness-110" style={{ backgroundColor: MERCAN, color: METIN }}>Hemen başla</a>
+              <a href="/meslekler" className="text-center text-base font-semibold px-7 py-3.5 rounded-xl border-2 border-[#c9d3e6] hover:bg-white/10">Mentorları keşfet</a>
             </div>
+          </div>
+
+          <svg viewBox="28 28 438 298" role="img" aria-label="Yan yana duran bir mentor ve bir öğrenci" className="w-full max-w-[300px] md:max-w-[420px] md:flex-1 h-auto">
+            <circle cx="150" cy="150" r="118" fill="none" stroke="#c9d3e6" strokeWidth="6" />
+            <circle cx="150" cy="118" r="42" fill="#ffffff" />
+            <path d="M78 222c6-44 38-64 72-64s66 20 72 64a118 118 0 0 1-144 0z" fill="#ffffff" />
+            <circle cx="344" cy="204" r="118" fill={LACIVERT} stroke={MERCAN} strokeWidth="6" />
+            <circle cx="344" cy="172" r="42" fill={MERCAN} />
+            <path d="M272 276c6-44 38-64 72-64s66 20 72 64a118 118 0 0 1-144 0z" fill={MERCAN} />
+          </svg>
+        </section>
+      </div>
+
+      <div className="bg-[#fff0eb]">
+        <div className="max-w-6xl mx-auto px-6 py-7 flex flex-wrap gap-x-16 gap-y-4">
+          {sayilar.map((s) => (
+            <p key={s.ad} className="flex items-baseline gap-3">
+              <span className="text-4xl font-bold leading-none">{s.sayi ?? '–'}</span>
+              <span className="text-[#55617a]">{s.ad}</span>
+            </p>
           ))}
         </div>
-      </section>
+      </div>
 
-      <section className="max-w-4xl mx-auto px-6 py-12 md:py-16">
-        <h2 className="text-xl md:text-2xl font-semibold text-black text-center mb-8 md:mb-12">Nasıl çalışır?</h2>
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8">
-          {[
-            { sayi: "1", baslik: "Mesleği seç", aciklama: "İlgilendiğin meslek alanını ve mentoru bul" },
-            { sayi: "2", baslik: "Görüşme talep et", aciklama: "Kısa bir mesaj yaz, mentor seni onaylasın" },
-            { sayi: "3", baslik: "Konuş & öğren", aciklama: "Gerçek deneyimleri dinle, doğru kararı ver" },
-          ].map((adim) => (
-            <div key={adim.sayi} className="flex md:flex-col items-start md:items-center md:text-center gap-4 md:gap-0">
-              <div className="w-12 h-12 bg-gray-100 rounded-xl flex items-center justify-center text-lg font-semibold text-black shrink-0 md:mb-4">
-                {adim.sayi}
-              </div>
-              <div>
-                <h3 className="font-medium text-black mb-1">{adim.baslik}</h3>
-                <p className="text-sm text-gray-400 leading-relaxed">{adim.aciklama}</p>
-              </div>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      <section className="max-w-4xl mx-auto px-6 py-12 md:py-16">
-        <h2 className="text-xl md:text-2xl font-semibold text-black mb-6 md:mb-8">Popüler meslekler</h2>
-        <div className="grid grid-cols-2 md:grid-cols-3 gap-3 md:gap-4">
-          {[
-            { isim: "Yazılım mühendisi", alan: "Teknoloji", renk: "bg-blue-50 text-blue-700" },
-            { isim: "Doktor", alan: "Sağlık", renk: "bg-green-50 text-green-700" },
-            { isim: "Mimar", alan: "Tasarım", renk: "bg-purple-50 text-purple-700" },
-            { isim: "Avukat", alan: "Hukuk", renk: "bg-orange-50 text-orange-700" },
-            { isim: "Öğretmen", alan: "Eğitim", renk: "bg-yellow-50 text-yellow-700" },
-            { isim: "Psikolog", alan: "Sağlık", renk: "bg-pink-50 text-pink-700" },
-          ].map((meslek) => (
-            <a key={meslek.isim} href={'/meslekler?meslek=' + encodeURIComponent(meslek.alan)} className="bg-white border border-gray-200 rounded-xl p-4 md:p-5 hover:shadow-sm block">
-              <span className={'text-xs px-2 py-1 rounded-full font-medium ' + meslek.renk}>
-                {meslek.alan}
+      <section className="max-w-6xl mx-auto px-6 pt-14 md:pt-18 pb-10">
+        <h2 className="text-2xl md:text-3xl font-bold mb-8">Nasıl çalışır?</h2>
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-10">
+          {adimlar.map((adim, i) => (
+            <div key={adim.baslik}>
+              <span
+                className="w-12 h-12 rounded-full flex items-center justify-center text-xl font-bold mb-4"
+                style={i === 2 ? { backgroundColor: MERCAN, color: METIN } : { backgroundColor: LACIVERT, color: '#ffffff' }}
+              >
+                {i + 1}
               </span>
-              <h3 className="font-medium text-black mt-3 mb-1 text-sm md:text-base">{meslek.isim}</h3>
-              <p className="text-xs md:text-sm text-gray-400">Profilleri gör →</p>
+              <h3 className="text-xl font-semibold mb-1.5">{adim.baslik}</h3>
+              <p className="text-[#55617a] leading-relaxed">{adim.aciklama}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section className="max-w-6xl mx-auto px-6 pt-10 pb-16 md:pb-20">
+        <h2 className="text-2xl md:text-3xl font-bold mb-7">Popüler meslekler</h2>
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
+          {meslekler.map((meslek) => (
+            <a key={meslek.isim} href={'/meslekler?meslek=' + encodeURIComponent(meslek.alan)} className="bg-[#fff0eb] hover:bg-[#ffe3da] rounded-2xl p-6 block">
+              <span className="text-sm text-[#55617a]">{meslek.alan}</span>
+              <h3 className="text-xl font-semibold mt-0.5 mb-3">{meslek.isim}</h3>
+              <span className="font-medium">Profilleri gör →</span>
             </a>
           ))}
         </div>
       </section>
 
-      <Footer />
+      <footer className="text-white" style={{ backgroundColor: LACIVERT }}>
+        <div className="max-w-6xl mx-auto px-6 py-9 flex flex-col md:flex-row justify-between items-center gap-5">
+          <span className="text-lg font-bold">MentorMeet</span>
+          <div className="flex flex-wrap justify-center gap-x-6 gap-y-2">
+            {altLinkler.map((l) => <a key={l.href} href={l.href} className="hover:underline">{l.ad}</a>)}
+          </div>
+          <p className="text-sm text-[#c9d3e6]">© {new Date().getFullYear()} MentorMeet</p>
+        </div>
+      </footer>
 
     </main>
   )
