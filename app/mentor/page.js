@@ -122,7 +122,9 @@ export default function MentorProfil() {
     })
 
     if (error) {
-      setYorumMesaj('Hata: ' + error.message)
+      setYorumMesaj(error.code === '42501'
+        ? 'Değerlendirme yazmak için bu mentorla onaylanmış bir görüşmen olmalı.'
+        : 'Hata: ' + error.message)
     } else {
       setYorumModalAcik(false)
       setYeniYorum('')

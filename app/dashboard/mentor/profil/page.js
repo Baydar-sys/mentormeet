@@ -102,15 +102,16 @@ export default function ProfilDuzenle() {
       data: { isim, soyisim }
     })
 
-    const { error } = await supabase.from('mentorlar').upsert({
-      kullanici_id: userData.user.id,
+    const { data: kayit, error } = await supabase.from('mentorlar').update({
       isim, soyisim, unvan, firma, sektor, deneyim, hakkinda,
       uzmanlik, musait_gunler: musaitGunler, musait_saat: musaitSaat,
       avatar_url: avatarUrl
-    }, { onConflict: 'kullanici_id' })
+    }).eq('kullanici_id', userData.user.id).select('kullanici_id')
 
     if (error) {
       setMesaj('Hata: ' + error.message)
+    } else if (!kayit?.length) {
+      setMesaj('Hata: Mentor kaydın bulunamadı. İletişim sayfasından bize yaz.')
     } else {
       setMesaj('Profil kaydedildi!')
     }

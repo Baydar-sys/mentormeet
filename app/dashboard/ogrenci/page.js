@@ -110,7 +110,9 @@ export default function OgrenciDashboard() {
     })
 
     if (error) {
-      setYorumMesaj('Hata: ' + error.message)
+      setYorumMesaj(error.code === '42501'
+        ? 'Değerlendirme yazmak için bu mentorla onaylanmış bir görüşmen olmalı.'
+        : 'Hata: ' + error.message)
     } else {
       setYorumYapildi({ ...yorumYapildi, [yorumModal.mentor_id]: true })
       setYorumModal(null)
