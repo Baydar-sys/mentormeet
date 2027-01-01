@@ -1,4 +1,5 @@
 import Navbar from '../components/Navbar'
+import Footer from '../components/Footer'
 
 export const metadata = {
   title: "Hakkımızda | MentorMeet",
@@ -73,17 +74,7 @@ export default function Hakkimizda() {
         </div>
       </section>
 
-      <footer className="border-t border-gray-100 px-6 py-8">
-        <div className="max-w-4xl mx-auto flex flex-col md:flex-row justify-between items-center gap-4">
-          <span className="font-semibold text-black">MentorMeet</span>
-          <p className="text-sm text-gray-400">© 2026 MentorMeet. Tüm hakları saklıdır.</p>
-          <div className="flex gap-6">
-            <a href="/hakkimizda" className="text-sm text-gray-400 hover:text-black">Hakkımızda</a>
-            <a href="/gizlilik" className="text-sm text-gray-400 hover:text-black">Gizlilik</a>
-            <a href="/mentor-ol" className="text-sm text-gray-400 hover:text-black">Mentor ol</a>
-          </div>
-        </div>
-      </footer>
+      <Footer />
     </main>
   )
 }

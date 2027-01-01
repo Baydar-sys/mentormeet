@@ -2,9 +2,10 @@
 
 import { useEffect, useState } from 'react'
 import { supabase } from '../lib/supabase'
+import Footer from './components/Footer'
 
 export default function Home() {
-  const [istatistik, setIstatistik] = useState({ mentor: 0, gorusme: 0 })
+  const [istatistik, setIstatistik] = useState({ mentor: null, gorusme: null })
 
   useEffect(() => {
     async function getir() {
@@ -57,19 +58,18 @@ export default function Home() {
           </a>
         </div>
 
-        <div className="grid grid-cols-3 gap-4 md:gap-8 max-w-lg mx-auto pb-12 md:pb-16 border-b border-gray-100">
-          <div>
-            <p className="text-2xl md:text-3xl font-semibold text-black mb-1">{istatistik.mentor}+</p>
-            <p className="text-xs md:text-sm text-gray-400">Aktif mentor</p>
-          </div>
-          <div>
-            <p className="text-2xl md:text-3xl font-semibold text-black mb-1">20+</p>
-            <p className="text-xs md:text-sm text-gray-400">Farklı meslek</p>
-          </div>
-          <div>
-            <p className="text-2xl md:text-3xl font-semibold text-black mb-1">{istatistik.gorusme}+</p>
-            <p className="text-xs md:text-sm text-gray-400">Görüşme yapıldı</p>
-          </div>
+        <div className="flex justify-center gap-10 md:gap-16 mx-auto pb-12 md:pb-16 border-b border-gray-200">
+          {[
+            // Sayı yüklenene kadar "–" görünür, 0 olan istatistik hiç gösterilmez.
+            { sayi: istatistik.mentor, ad: 'Aktif mentor' },
+            { sayi: 8, ad: 'Meslek alanı' },
+            { sayi: istatistik.gorusme || 0, ad: 'Görüşme yapıldı' },
+          ].filter((s) => s.sayi !== 0).map((s) => (
+            <div key={s.ad}>
+              <p className="text-2xl md:text-3xl font-semibold text-black mb-1">{s.sayi ?? '–'}</p>
+              <p className="text-xs md:text-sm text-gray-500">{s.ad}</p>
+            </div>
+          ))}
         </div>
       </section>
 
@@ -116,17 +116,7 @@ export default function Home() {
         </div>
       </section>
 
-      <footer className="border-t border-gray-100 px-6 py-8 mt-4">
-        <div className="max-w-4xl mx-auto flex flex-col md:flex-row justify-between items-center gap-4">
-          <span className="font-semibold text-black">MentorMeet</span>
-          <p className="text-sm text-gray-400">© 2026 MentorMeet. Tüm hakları saklıdır.</p>
-          <div className="flex gap-6">
-            <a href="/hakkimizda" className="text-sm text-gray-400 hover:text-black">Hakkımızda</a>
-            <a href="/gizlilik" className="text-sm text-gray-400 hover:text-black">Gizlilik</a>
-            <a href="/mentor-ol" className="text-sm text-gray-400 hover:text-black">Mentor ol</a>
-          </div>
-        </div>
-      </footer>
+      <Footer />
 
     </main>
   )

@@ -1,4 +1,5 @@
 import Navbar from '../components/Navbar'
+import Footer from '../components/Footer'
 
 export const metadata = {
   title: "Gizlilik Politikası | MentorMeet",
@@ -38,7 +39,7 @@ export default function Gizlilik() {
             },
             {
               baslik: "6. İletişim",
-              icerik: "Gizlilik politikamızla ilgili sorularınız için iletisim@mentormeet.com adresine e-posta gönderebilirsiniz."
+              icerik: "Gizlilik politikamızla ilgili sorularınızı İletişim sayfamızdaki form üzerinden bize gönderebilirsiniz."
             },
           ].map((madde, i) => (
             <div key={i} className="border-b border-gray-100 pb-8 last:border-0">
@@ -49,17 +50,7 @@ export default function Gizlilik() {
         </div>
       </section>
 
-      <footer className="border-t border-gray-100 px-6 py-8">
-        <div className="max-w-4xl mx-auto flex flex-col md:flex-row justify-between items-center gap-4">
-          <span className="font-semibold text-black">MentorMeet</span>
-          <p className="text-sm text-gray-400">© 2026 MentorMeet. Tüm hakları saklıdır.</p>
-          <div className="flex gap-6">
-            <a href="/hakkimizda" className="text-sm text-gray-400 hover:text-black">Hakkımızda</a>
-            <a href="/gizlilik" className="text-sm text-gray-400 hover:text-black">Gizlilik</a>
-            <a href="/mentor-ol" className="text-sm text-gray-400 hover:text-black">Mentor ol</a>
-          </div>
-        </div>
-      </footer>
+      <Footer />
     </main>
   )
 }
